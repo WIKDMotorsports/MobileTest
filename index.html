@@ -99,36 +99,36 @@
         /* MODIFICATION: Halved falloff distance for a more subtle effect */
         .panel.theme-packages-before::before {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(179,0,0,0.5), rgba(255,26,0,0.6), rgba(255,170,0,0.5), rgba(255,26,0,0.6), rgba(179,0,0,0.5));
+                                linear-gradient(90deg, rgba(179,0,0,0.5), rgba(255,26,0,0.6), rgba(255,170,0,0.5), rgba(255,26,0,0.6), rgba(179,0,0,0.5));
         }
         .panel.theme-wheels-before::before {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(0,77,0,0.5), rgba(0,128,0,0.6), rgba(144,238,144,0.5), rgba(0,128,0,0.6), rgba(0,77,0,0.5));
+                                linear-gradient(90deg, rgba(0,77,0,0.5), rgba(0,128,0,0.6), rgba(144,238,144,0.5), rgba(0,128,0,0.6), rgba(0,77,0,0.5));
         }
         .panel.theme-cooling-before::before {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(0,197,255,0.5), rgba(255,255,255,0.6), rgba(175,238,238,0.5), rgba(255,255,255,0.6), rgba(0,197,255,0.5));
+                                linear-gradient(90deg, rgba(0,197,255,0.5), rgba(255,255,255,0.6), rgba(175,238,238,0.5), rgba(255,255,255,0.6), rgba(0,197,255,0.5));
         }
         .panel.theme-exhaust-before::before {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(75,0,130,0.5), rgba(128,0,0,0.6), rgba(138,43,226,0.5), rgba(128,0,0,0.6), rgba(75,0,130,0.5));
+                                linear-gradient(90deg, rgba(75,0,130,0.5), rgba(128,0,0,0.6), rgba(138,43,226,0.5), rgba(128,0,0,0.6), rgba(75,0,130,0.5));
         }
 
         .panel.theme-packages-after::after {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(179,0,0,0.5), rgba(255,26,0,0.6), rgba(255,170,0,0.5), rgba(255,26,0,0.6), rgba(179,0,0,0.5));
+                                linear-gradient(90deg, rgba(179,0,0,0.5), rgba(255,26,0,0.6), rgba(255,170,0,0.5), rgba(255,26,0,0.6), rgba(179,0,0,0.5));
         }
         .panel.theme-wheels-after::after {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(0,77,0,0.5), rgba(0,128,0,0.6), rgba(144,238,144,0.5), rgba(0,128,0,0.6), rgba(0,77,0,0.5));
+                                linear-gradient(90deg, rgba(0,77,0,0.5), rgba(0,128,0,0.6), rgba(144,238,144,0.5), rgba(0,128,0,0.6), rgba(0,77,0,0.5));
         }
         .panel.theme-cooling-after::after {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(0,197,255,0.5), rgba(255,255,255,0.6), rgba(175,238,238,0.5), rgba(255,255,255,0.6), rgba(0,197,255,0.5));
+                                linear-gradient(90deg, rgba(0,197,255,0.5), rgba(255,255,255,0.6), rgba(175,238,238,0.5), rgba(255,255,255,0.6), rgba(0,197,255,0.5));
         }
         .panel.theme-exhaust-after::after {
             background-image: linear-gradient(to bottom, transparent 0px, transparent 35px, var(--color-border) 125px), 
-                              linear-gradient(90deg, rgba(75,0,130,0.5), rgba(128,0,0,0.6), rgba(138,43,226,0.5), rgba(128,0,0,0.6), rgba(75,0,130,0.5));
+                                linear-gradient(90deg, rgba(75,0,130,0.5), rgba(128,0,0,0.6), rgba(138,43,226,0.5), rgba(128,0,0,0.6), rgba(75,0,130,0.5));
         }
         
         .form-step, #welcome-container, #thank-you-container {
@@ -1040,12 +1040,11 @@
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
 
-    // --- REFACTOR: MASTER DATA (WILL BE FETCHED DYNAMICALLY) ---
+    // --- REFACTOR: MASTER DATA ---
     let corvetteTechData = [];
     let packages = {};
     let products = [];
-    const WIKD_DATA_URL = 'https://cdn.shopify.com/s/files/1/0671/4635/0805/files/WIKD-Motorsports-Data.json?v=1755118954';
-
+    
     // --- FORM ELEMENTS ---
     const form = document.getElementById('tuning-form');
     const nextBtns = document.querySelectorAll('.next-btn');
@@ -1126,7 +1125,7 @@
         {name:'CT4-V Blackwing', hasPackage:false},
         {name:'Escalade', hasPackage:false}
     ];
-    // --- FIX: Added Cadillac to the makeModelPackages object ---
+    // --- FIX: Added Cadillac to the makeModelPackages object and corrected key ---
     const makeModelPackages = {
         'cadillac': { 'ct5vblackwing': true, 'ctsv': true },
         'audi':{'r8':true},
@@ -2374,7 +2373,7 @@ Existing Mods: ${emailData.prior_mods || 'None listed'}
             // --- FIREBASE INITIALIZATION ---
             const firebaseConfig = typeof __firebase_config !== 'undefined' 
                 ? JSON.parse(__firebase_config) 
-                : { apiKey: "AIzaSyAWX6sYYsa-scVrg2Ctjob04AHqxorq8Fs", authDomain: "wikdconfigurators.firebaseapp.com", projectId: "wikdconfigurators", storageBucket: "wikdconfigurators.firebasestorage.app", messagingSenderId: "623427770699", appId: "1:623427770699:web:ec24e40cb6501c047e30ce" };
+                : { apiKey: "AIzaSyAWX6sYYsa-scVrg2Ctjob04AHqxorq8Fs", authDomain: "wikdconfigurators.firebaseapp.com", projectId: "wikdconfigurators", storageBucket: "wikdconfigurators.appspot.com", messagingSenderId: "623427770699", appId: "1:623427770699:web:ec24e40cb6501c047e30ce" };
 
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
@@ -2397,8 +2396,10 @@ Existing Mods: ${emailData.prior_mods || 'None listed'}
             }
             console.log("Current Session ID:", sessionId);
 
-            // Fetch remote data
-            const response = await fetch(WIKD_DATA_URL);
+            const PROXY_URL = 'https://api.allorigins.win/raw?url=';
+            const TARGET_URL = 'https://cdn.shopify.com/s/files/1/0671/4635/0805/files/WIKD-Motorsports-Data.json?v=1755118954';
+            const response = await fetch(`${PROXY_URL}${encodeURIComponent(TARGET_URL)}`);
+
             if (!response.ok) {
                 throw new Error(`Network response was not ok: ${response.statusText}`);
             }
