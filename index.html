@@ -1336,20 +1336,6 @@
         const normalizedMake=normalizeKey(makeName);
         const makeIsPriority = priorityMakes.some(m=>normalizeKey(m)===normalizedMake);
 
-        if(normalizedMake==='cadillac'){
-            let apiModels=[];
-            try{ const res=await fetch(`${API_BASE}/GetModelsForMake/${encodeURIComponent(makeName)}?format=json`); const data=await res.json(); apiModels=data.Results.map(r=>r.Model_Name);}catch(e){console.error('cadillac api models',e);}	  
-            const manualSet=new Set(manualCadillacModels.map(m=>normalizeKey(m.name)));
-            const additional=apiModels.filter(m=>!manualSet.has(normalizeKey(m)));
-
-            modelSelect.innerHTML = '<option value="">-- Select Model --</option>';
-            for(const mm of manualCadillacModels){ const opt=document.createElement('option'); opt.value=mm.name; opt.textContent=mm.name; if(mm.hasPackage && makeIsPriority) opt.className='model-highlight'; modelSelect.appendChild(opt);}	  
-            additional.forEach(mn=>{ const opt=document.createElement('option'); opt.value=mn; opt.textContent=mn; modelSelect.appendChild(opt); });
-            modelSelect.disabled=false;
-            modelSelect.dispatchEvent(new Event('change'));
-            return;
-        }
-
         try{
             const res=await fetch(`${API_BASE}/GetModelsForMake/${encodeURIComponent(makeName)}?format=json`);
             if (!res.ok) throw new Error(`API Error: ${res.status}`);
